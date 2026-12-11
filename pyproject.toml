@@ -1,17 +1,35 @@
 [project]
 name = "inquisio"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.0.1"
+description = "Agent-agnostic research infrastructure for discovering, exploring, and organizing scholarly knowledge."
 readme = "README.md"
 authors = [
-    { name = "Jake Van Slyke", email = "jakervanslyke@gmail.com" }
+    { name = "Jake Van Slyke" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = []
+keywords = ["research", "literature", "scholarly", "citations", "mcp", "agents"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/jakeryderv/inquisio"
+Issues = "https://github.com/jakeryderv/inquisio/issues"
 
 [project.scripts]
-inquisio = "inquisio:main"
+inquisio = "inquisio.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
