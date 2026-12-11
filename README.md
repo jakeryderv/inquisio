@@ -18,6 +18,8 @@ pip install inquisio
 
 ```sh
 uv sync
+uv run ruff check
+uv run ruff format --check
 uv run pytest
 ```
 
@@ -26,9 +28,13 @@ uv run pytest
 Bump `version` in `pyproject.toml`, then push a matching tag:
 
 ```sh
-git tag v0.0.1
-git push origin v0.0.1
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
-The `publish.yml` workflow builds the package and publishes it to PyPI via
-trusted publishing.
+The `publish.yml` workflow lints, tests, builds, publishes to PyPI via trusted
+publishing, and creates a GitHub Release.
+
+## License
+
+[MIT](https://github.com/jakeryderv/inquisio/blob/main/LICENSE)

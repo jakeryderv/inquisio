@@ -455,6 +455,52 @@ existing research tools, and conventional agent-based search workflows.
 - [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)
 - [Unpaywall API](https://unpaywall.org/products/api)
 
+## Distribution and Release
+
+### Distribution
+
+| Platform | Purpose | Priority |
+|---|---|---|
+| GitHub | Source code, development, issues, releases | Immediate |
+| PyPI | Python SDK, CLI, and MCP server distribution | High |
+| MCP Registry | MCP server discovery and adoption | High |
+| GitHub Pages | Documentation and usage examples | Later |
+| Docker / GHCR | Self-hosted and remote deployments | Later |
+| Conda-forge | Scientific Python ecosystem | Optional |
+
+### Release Process
+
+- **uv** for dependency management, development, and packaging.
+- **GitHub Actions** for automated testing, building, and publishing.
+- **Semantic Versioning** (`v0.1.0`, `v0.2.0`, ...).
+- **PyPI Trusted Publishing** for tokenless publication from GitHub Actions.
+- **GitHub Releases** for release notes and artifacts.
+
+A version tag triggers: lint → test → build → publish to PyPI → GitHub
+Release. MCP Registry registration follows once the MCP server exists.
+
+### End-User Installation
+
+One Python package supporting three interfaces:
+
+| Interface | Command |
+|---|---|
+| SDK | `uv add inquisio` |
+| CLI | `uv tool install inquisio` |
+| MCP server | `uvx inquisio mcp` |
+
+### Setup Checklist
+
+- [x] Verify GitHub and PyPI name availability (`inquisio` reserved with a `0.0.1` placeholder).
+- [x] Initialize with `uv init --package`.
+- [x] Configure `pyproject.toml` and `src/` layout.
+- [x] Select an open-source license (MIT).
+- [x] Configure Ruff, pytest, and GitHub Actions CI.
+- [ ] Develop a functional MVP.
+- [x] Configure PyPI Trusted Publishing.
+- [ ] Release `v0.1.0`.
+- [ ] Register with the MCP Registry.
+
 ## Open Questions
 
 - How does this project differentiate itself from existing research MCP servers?
